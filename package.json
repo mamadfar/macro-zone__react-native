@@ -2,6 +2,9 @@
   "name": "macro-zone__react-native",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "overrides": {
+    "lightningcss": "1.30.1"
+  },
   "dependencies": {
     "@expo/ui": "~57.0.4",
     "expo": "~57.0.4",
@@ -17,9 +20,11 @@
     "expo-symbols": "~57.0.0",
     "expo-system-ui": "~57.0.0",
     "expo-web-browser": "~57.0.0",
+    "nativewind": "5.0.0-preview.4",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.0",
+    "react-native-css": "^3.0.7",
     "react-native-gesture-handler": "~2.32.0",
     "react-native-reanimated": "4.5.0",
     "react-native-safe-area-context": "~5.7.0",
@@ -28,14 +33,17 @@
     "react-native-worklets": "0.10.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.2",
     "@types/react": "~19.2.2",
+    "postcss": "^8.5.17",
+    "tailwindcss": "^4.3.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start",
+    "start": "env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1 expo start",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy expo start --android",
+    "ios": "env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1 expo start --clear --ios",
     "web": "expo start --web",
     "lint": "expo lint"
   },
