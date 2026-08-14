@@ -1,4 +1,4 @@
-import { Text, View } from "react-native"
+import { ScrollView, Text } from "react-native"
 
 export default function HomeHeader() {
     const currentDate = new Date().toLocaleDateString('en-US', {
@@ -8,8 +8,8 @@ export default function HomeHeader() {
     })
 
     return (
-        <View>
-            <Text>{currentDate}</Text>
-        </View>
+        <ScrollView>
+            <Text className="text-secondary">{currentDate}</Text>
+        </ScrollView>
     )
 }

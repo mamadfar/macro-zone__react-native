@@ -1,0 +1,41 @@
+diff --git a/build/src/start/platforms/ios/ensureSimulatorAppRunning.js b/build/src/start/platforms/ios/ensureSimulatorAppRunning.js
+index 0391f6caac7cc00de8993eeee133f54d3b57e08e..bfe9baf6a188b9dabc156fadbe031d3fa1e1da73 100644
+--- a/build/src/start/platforms/ios/ensureSimulatorAppRunning.js
++++ b/build/src/start/platforms/ios/ensureSimulatorAppRunning.js
+@@ -93,19 +93,33 @@ async function waitForSimulatorAppToStart({ maxWaitTime } = {}) {
+     });
+ }
+ // I think the app can be open while no simulators are booted.
++async function isProcessRunningAsync(processName) {
++    try {
++        await (0, _spawnasync().default)('pgrep', [
++            '-xq',
++            processName
++        ]);
++        return true;
++    } catch  {
++        return false;
++    }
++}
+ async function isSimulatorAppRunningAsync() {
+     try {
+         const result = await (0, _osascript().spawnAsync)('tell app "System Events" to count processes whose name is "Simulator" or name is "DeviceHub"');
+         if (result.stdout.trim() === '0') {
+             return false;
+         }
++        return true;
+     } catch (error) {
+-        if (error.message.includes('Application isn’t running')) {
+-            return false;
++        // @expo/osascript puts AppleScript text in stderr; message is only the exit code.
++        // Also fall back when System Events / Automation permission is unavailable (-600/-1743).
++        const detail = `${error?.message ?? ''}\n${error?.stderr ?? ''}`;
++        if (detail.includes('Application isn') || detail.includes('not authorized') || detail.includes('(-600)') || detail.includes('(-1743)')) {
++            return await isProcessRunningAsync('Simulator') || await isProcessRunningAsync('DeviceHub');
+         }
+         throw error;
+     }
+-    return true;
+ }
+ async function openSimulatorAppAsync(device) {
+     try {

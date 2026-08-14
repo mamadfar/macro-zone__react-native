@@ -3,3 +3,12 @@
 @import "tailwindcss/utilities.css";
  
 @import "nativewind/theme";
+
+@theme {
+    --color-macro: #1a1a2e;
+    --color-header: #242444;
+    --color-surface: #2a2a4a;
+    --color-primary: #4fc3f7;
+    --color-secondary: #a0a0b0;
+    --color-alert: #ff5252;
+  }
