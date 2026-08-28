@@ -1,6 +1,6 @@
 import { TMeal } from "@/libs/storage/meals";
 import { Ionicons } from "@expo/vector-icons";
-import { Clipboard } from 'expo-clipboard';
+import { setStringAsync } from 'expo-clipboard';
 import { notificationAsync, NotificationFeedbackType } from 'expo-haptics';
 import { Alert, Text, TouchableOpacity } from "react-native";
 
@@ -19,7 +19,7 @@ export default function CopyButton({ meals }: CopyButtonProps) {
         }), { calories: 0, protein: 0, carbs: 0, fat: 0 });
         const summary = `MacroZone Daily Summary\n\nCalories: ${totals.calories}\nProtein: ${totals.protein}\nCarbs: ${totals.carbs}\nFat: ${totals.fat}\n\nMeals: ${meals.length} logged today`;
 
-        await Clipboard.setStringAsync(summary)
+        await setStringAsync(summary)
         notificationAsync(NotificationFeedbackType.Success);
         Alert.alert("Copied!", "Macro summary copied to clipboard");
 

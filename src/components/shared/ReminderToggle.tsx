@@ -1,8 +1,7 @@
 import { cancelMealReminders, requestPermissions, scheduleMealReminders } from "@/libs/notification/notifications";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
-import { Switch, Text } from "react-native";
-import Container from "./Container";
+import { Switch, Text, View } from "react-native";
 
 const REMINDERS_KEY = 'remindersEnabled'
 
@@ -31,13 +30,13 @@ export default function ReminderToggle() {
     }
 
     return (
-        <Container>
-            <Text>Meal Reminders</Text>
+        <View className="flex-row items-center justify-end">
+            <Text className="text-white">Meal Reminders</Text>
             <Switch
             value={isEnabled}
             onValueChange={toggle}
             trackColor={{false: '#374151', true: '#059669'}}
             />
-        </Container>
+        </View>
     )
 }
