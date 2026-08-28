@@ -1,4 +1,5 @@
 import { deleteMeal } from "@/libs/storage/meals";
+import { notificationAsync, NotificationFeedbackType } from "expo-haptics";
 import { Alert, Text, TouchableOpacity } from "react-native";
 
 type MealItemProps = {
@@ -21,6 +22,7 @@ export default function MealItem({ id, name, calories, protein, carbs, fat, onDe
                 style: "destructive",
                 onPress: async () => {
                     await deleteMeal(id);
+                    notificationAsync(NotificationFeedbackType.Success);
                     onDelete();
                 }
             }

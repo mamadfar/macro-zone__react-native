@@ -1,5 +1,6 @@
 import { Container } from "@/components";
 import { addMeal } from "@/libs/storage/meals";
+import { notificationAsync, NotificationFeedbackType } from "expo-haptics";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
@@ -29,6 +30,7 @@ export default function addMealScreen() {
         resetForm();
 
         Alert.alert("Success", "Meal added successfully.");
+        notificationAsync(NotificationFeedbackType.Success)
 
         router.push("/");
     }
